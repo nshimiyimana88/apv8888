@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Earthy, humanitarian palette: Greens, Warm Beiges, Soft Whites */
+  
+  /* Background: Soft warm white */
+  --background: 40 20% 98%;
+  
+  /* Foreground: Dark earthy charcoal */
+  --foreground: 160 10% 15%;
+
+  /* Primary: Deep organic green (Growth, trust) */
+  --primary: 155 45% 35%;
+  --primary-foreground: 40 20% 98%;
+
+  /* Secondary: Warm terracotta/clay (Community, earth) */
+  --secondary: 25 60% 55%;
+  --secondary-foreground: 40 20% 98%;
+
+  /* Muted: Soft beige/sage gray */
+  --muted: 40 15% 92%;
+  --muted-foreground: 40 5% 45%;
+
+  /* Accent: Bright sunny yellow/gold for highlights */
+  --accent: 45 90% 60%;
+  --accent-foreground: 160 10% 15%;
+
+  /* Destructive: Muted red */
+  --destructive: 0 60% 50%;
+  --destructive-foreground: 0 0% 98%;
+
+  /* Borders: Subtle earthy lines */
+  --border: 40 10% 85%;
+  --input: 40 10% 85%;
+  --ring: 155 45% 35%;
+  
+  --radius: 0.75rem;
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+
+.dark {
+  /* Dark Mode: Deep forest vibes */
+  --background: 160 20% 10%;
+  --foreground: 40 20% 95%;
+  
+  --primary: 155 40% 45%;
+  --primary-foreground: 160 20% 10%;
+
+  --secondary: 25 50% 50%;
+  --secondary-foreground: 40 20% 95%;
+
+  --muted: 160 15% 18%;
+  --muted-foreground: 160 10% 65%;
+
+  --accent: 45 80% 50%;
+  --accent-foreground: 160 20% 10%;
+
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 160 15% 20%;
+  --input: 160 15% 20%;
+  --ring: 155 40% 45%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+.glass-nav {
+  @apply bg-background/80 backdrop-blur-md border-b border-border/40;
+}
+
+.section-padding {
+  @apply py-16 md:py-24 lg:py-32 px-4 md:px-8 max-w-7xl mx-auto;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+}
